@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Signature palette — grounded in Benin City: laterite roads, bronze-casting heritage, tropical foliage */
+  --laterite: #A8452E;      /* deep brick-rust, the red earth roads */
+  --laterite-dark: #7E3220;
+  --bronze: #A87C2C;        /* Benin bronze casting heritage */
+  --bronze-light: #C9A25C;
+  --forest: #1F2B24;        /* deep charcoal-green, trust & permanence */
+  --forest-light: #2E3F34;
+  --sand: #F1E9DA;          /* warm parchment background */
+  --sand-dark: #E4D8C0;
+  --ink: #211C18;           /* near-black warm text */
+  --paper: #FFFDF9;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Work Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--laterite);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--laterite);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Filmstrip marquee on the home hero */
+@keyframes filmstrip-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.filmstrip-track {
+  animation: filmstrip-scroll 40s linear infinite;
+}
+
+.filmstrip-track:hover {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar for thumbnail rails */
+.thumb-rail::-webkit-scrollbar {
+  height: 6px;
+}
+.thumb-rail::-webkit-scrollbar-thumb {
+  background: var(--bronze-light);
+  border-radius: 4px;
+}
